@@ -2,6 +2,7 @@
   Nadja Is Thora
   Changes Nadja to look like Thora (Tora) from Gothic Sequel
   and adds some random animations to her routines.
+  requires other files, https://www.nexusmods.com/gothic2/mods/124
 */
 
 META
