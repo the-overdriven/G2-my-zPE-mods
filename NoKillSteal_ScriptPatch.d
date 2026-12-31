@@ -1,6 +1,5 @@
 /*
 Prevents losing XP due to NPC stealing your kill. If a monster is killed by NPC or other monster,
-Prevents losing XP due to NPC stealing your kill. If a monster is killed by NPC or other monster,
 it collapses instead of dying, so that you can finish it off and earn the XP that would otherwise be lost.
 */
 
@@ -17,8 +16,8 @@ func int isSummon(var C_NPC npc) {
            npc.guild == GIL_SUMMONED_SKELETON ||
            npc.guild == GIL_SUMMONED_GOLEM ||
            npc.guild == GIL_SUMMONED_DEMON ||
-           npc.guild == GIL_SUMMONEDGUARDIAN ||
-           npc.guild == GIL_SUMMONEDZOMBIE) {
+           npc.guild == GIL_SUMMONED_STONEGUARDIAN ||
+           npc.guild == GIL_SUMMONED_ZOMBIE) {
         return TRUE;
     };
 
