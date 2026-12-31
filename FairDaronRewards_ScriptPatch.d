@@ -20,47 +20,34 @@ META
 
 var int daron_spende_now;
 
-func void b_daronsegen()
+// Script Patch changed the signature from B_DaronSegen() to B_DaronSegen(var int gold).
+// Split larger donations into 50-gold steps and pass each one to the original function,
+// so a 100/200-gold donation gives the same rewards as two/four 50-gold donations.
+func void B_DaronSegen(var int gold)
 {
-    daron_spende_now = daron_spende_now - 50;
-
-    b_daronsegen_old();
-
-    if (daron_spende_now > 0) {
-        // print messages
-
-        var string rewardMsg; rewardMsg = Par_GetSymbolValueString(
-            Par_GetParserID("Game"), 
-            Par_GetSymbolID(
-                Par_GetParserID("Game"), 
-                "b_daronsegen_old.concattext"
-            )
-        );
-        
-        if (daron_spende_now == 150) {
-            PrintScreen(rewardMsg,-1,39,FONT_SCREEN,2);
-        } else if (daron_spende_now == 100) {
-            PrintScreen(rewardMsg,-1,42,FONT_SCREEN,2);
-        } else if (daron_spende_now == 50) {
-            PrintScreen(rewardMsg,-1,45,FONT_SCREEN,2);
-        };
-
-        b_daronsegen();
+    if(gold < 50)
+    {
+        // e.g. B_DaronSegen(0) from DIA_Daron_Spenden_Info - leave untouched
+        B_DaronSegen_old(gold);
+    }
+    else
+    {
+        daron_spende_now = gold;
+        daron_spende_step();
     };
 };
 
-func void dia_daron_spende_50()
+func void daron_spende_step()
 {
-    daron_spende_now = 50;
-    dia_daron_spende_50_old();
-};
-func void dia_daron_spende_100()
-{
-    daron_spende_now = 100;
-    dia_daron_spende_100_old();
-};
-func void dia_daron_spende_200()
-{
-    daron_spende_now = 200;
-    dia_daron_spende_200_old();
+    daron_spende_now = daron_spende_now - 50;
+    B_DaronSegen_old(50);
+
+    if(daron_spende_now >= 50)
+    {
+        daron_spende_step();
+    }
+    else if(daron_spende_now > 0)
+    {
+        B_DaronSegen_old(daron_spende_now);
+    };
 };
