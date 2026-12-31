@@ -526,23 +526,20 @@ func void dia_nadja_hochgehen_info()
   AI_SetWalkMode(VLK_435_Nadja,NPC_WALK);
 };
 
-func void dia_nadja_danach_info()
+// The old DIA_Nadja_Danach dialogue was removed from the 1.6+ scripts.
+// Its "after" behaviour now lives in DIA_Nadja_STANDARD_Info, and
+// Nadja_Nacht is an int counter instead of a boolean flag.
+func void DIA_Nadja_STANDARD_Info()
 {
-  dia_nadja_danach_info_old();
+  DIA_Nadja_STANDARD_Info_old();
 
-  Mdl_StartFaceAni(VLK_435_Nadja,"S_FRIENDLY",1,-1);
-  mdl_setvisualbody(VLK_435_Nadja, "AML_Body_Naked0", 4, 4, "Bab_Head_Amazone", 0, default, -1); // dance clothes
-
-  Npc_ExchangeRoutine(VLK_435_Nadja,"Nadja");
-
-  AI_SetWalkMode(VLK_435_Nadja,NPC_WALK);
-};
-
-func int dia_nadja_danach_condition()
-{
-  // fix for dialogue not triggering
-  if((BROMOR_PAY == FALSE) && (NADJA_NACHT == TRUE))
+  if(Nadja_Nacht > 0)
   {
-    return TRUE;
+    Mdl_StartFaceAni(VLK_435_Nadja,"S_FRIENDLY",1,-1);
+    mdl_setvisualbody(VLK_435_Nadja, "AML_Body_Naked0", 4, 4, "Bab_Head_Amazone", 0, default, -1); // dance clothes
+
+    Npc_ExchangeRoutine(VLK_435_Nadja,"Nadja");
+
+    AI_SetWalkMode(VLK_435_Nadja,NPC_WALK);
   };
 };
